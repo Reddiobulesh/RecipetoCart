@@ -6227,6 +6227,190 @@ body {
   .footer-main {
     padding: 40px 16px 24px;
   }
+
+  .cyber-global-footer {
+    padding: 40px 16px 24px;
+    margin-top: 48px;
+  }
+
+  .footer-main-container {
+    gap: 32px;
+  }
+
+  .footer-live-beacon {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .footer-quick-order-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-telemetry-left {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Home, Map, AI Showcase, Products & Cart Tablet/Mobile Refinements */
+@media (max-width: 1050px) and (min-width: 641px) {
+  .map-cart-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hud-section-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hud-select-item {
+    min-width: 0;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  }
+
+  .hud-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card-info-col {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .products-filters-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .category-filter select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ai-try-pill {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 18px;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .ai-try-title {
+    white-space: normal;
+  }
+
+  .ai-try-cta-btn {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .map-hud-header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .map-hud-heading {
+    font-size: 17px;
+  }
+
+  .telemetry-pill {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .map-cart-tabs {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .map-viewport-wrapper {
+    height: auto;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .osm-map-frame {
+    height: 250px;
+    flex-shrink: 0;
+  }
+
+  .cart-hud-center-pin {
+    top: 120px;
+    max-width: calc(100% - 82px);
+  }
+
+  .cart-pin-bubble {
+    padding: 6px 10px;
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  .cart-pin-label strong {
+    font-size: 12px;
+  }
+
+  .cart-pin-label span {
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  .map-floating-controls {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .map-control-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .map-bottom-telemetry {
+    position: static;
+    padding: 12px 14px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .map-status-footer {
+    padding: 12px 14px;
+  }
+
+  .map-refresh-route-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ai-dish-glow-frame {
+    height: 220px;
+    border-radius: 16px;
+  }
+
+  .ai-dish-tag-badge {
+    bottom: 10px;
+    left: 10px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .rest-bar-chart {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
 }
 
 /* Standard & Small Mobile Phones (<= 520px) */
@@ -6252,6 +6436,49 @@ body {
   .circular-plate-glow {
     width: 215px;
     height: 215px;
+  }
+
+  .hud-tabs-switcher {
+    max-width: 100%;
+    flex-wrap: wrap;
+    border-radius: 14px;
+  }
+
+  .hud-tab-toggle {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .ai-main-btn,
+  .ai-sub-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px !important;
+    font-size: 14px !important;
+  }
+
+  .footer-newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 460px) {
+  .card-top-row {
+    gap: 10px;
+  }
+
+  .card-dish-thumb {
+    width: 58px;
+    height: 58px;
+  }
+
+  .products-filters-group {
+    grid-template-columns: 1fr;
   }
 }
 

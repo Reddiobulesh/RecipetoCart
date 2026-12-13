@@ -209,7 +209,7 @@ const LocationModal = () => {
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "10px" }}>
             Popular Delivery Hubs
           </span>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", maxHeight: "180px", overflowY: "auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: "8px", maxHeight: "180px", overflowY: "auto" }}>
             {availableHubs.map((hub) => {
               const isSelected = currentPlace.label.toLowerCase() === hub.label.split(",")[0].toLowerCase();
               return (
