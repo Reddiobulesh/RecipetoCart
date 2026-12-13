@@ -1,0 +1,1105 @@
+/* ==========================================================================
+   THICK COLORS + TEXT HIGHLIGHTS — Global Enhancement Layer
+   ========================================================================== */
+
+/* ── Root overrides: richer, more saturated palette ─────────────────────── */
+:root {
+  --neon-orange:        #ff7a00;
+  --neon-orange-bright: #ff9500;
+  --neon-orange-glow:   rgba(255, 122, 0, 0.65);
+  --neon-orange-deep:   #e06000;
+
+  --neon-pink:          #ff0080;
+  --neon-pink-hover:    #ff2a93;
+  --neon-pink-glow:     rgba(255, 0, 128, 0.7);
+
+  --neon-cyan:          #00eeff;
+  --neon-cyan-hover:    #33f3ff;
+  --neon-cyan-glow:     rgba(0, 238, 255, 0.65);
+
+  --bg-dark:            #04060c;
+  --bg-surface:         #080f1c;
+  --bg-card:            #0b1322;
+  --bg-card-hover:      #101b30;
+
+  --text-main:          #ffffff;
+  --text-muted:         #b0c4de;
+  --text-dim:           #7a90aa;
+
+  /* Typography weight boost */
+  --fw-display:         900;
+  --fw-heading:         800;
+  --fw-bold:            700;
+}
+
+/* ── Body: deeper dark background, stronger grid ────────────────────────── */
+body {
+  background-color: var(--bg-dark) !important;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 90% 10%, rgba(255, 0, 128, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 10% 90%, rgba(0, 238, 255, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255, 122, 0, 0.05) 0%, transparent 70%),
+    linear-gradient(rgba(0, 238, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 238, 255, 0.05) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+  letter-spacing: 0.01em;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TEXT HIGHLIGHT UTILITIES
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Orange highlight — primary accent text */
+.hl-orange,
+.text-orange {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 800 !important;
+  text-shadow:
+    0 0 8px  var(--neon-orange-glow),
+    0 0 24px rgba(255, 122, 0, 0.45),
+    0 0 55px rgba(255, 122, 0, 0.2) !important;
+}
+
+/* Pink / Magenta highlight */
+.hl-pink,
+.text-neon-pink {
+  color: var(--neon-pink) !important;
+  font-weight: 800 !important;
+  text-shadow:
+    0 0 8px  var(--neon-pink-glow),
+    0 0 24px rgba(255, 0, 128, 0.5),
+    0 0 55px rgba(255, 0, 128, 0.25) !important;
+}
+
+/* Cyan highlight */
+.hl-cyan,
+.text-neon-cyan {
+  color: var(--neon-cyan) !important;
+  font-weight: 800 !important;
+  text-shadow:
+    0 0 8px  var(--neon-cyan-glow),
+    0 0 24px rgba(0, 238, 255, 0.5),
+    0 0 55px rgba(0, 238, 255, 0.25) !important;
+}
+
+/* White glow — section headings */
+.hl-white {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Gradient text — hero titles */
+.text-gradient-orange {
+  background: linear-gradient(135deg, #ff9500 0%, #ff5500 60%, #ff007f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  filter: drop-shadow(0 0 18px rgba(255, 122, 0, 0.6));
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00eeff 0%, #00b4ff 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  filter: drop-shadow(0 0 18px rgba(0, 238, 255, 0.55));
+}
+
+.text-gradient-fire {
+  background: linear-gradient(135deg, #fff200 0%, #ff9500 35%, #ff007f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  filter: drop-shadow(0 0 22px rgba(255, 149, 0, 0.65));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GLOBAL HEADING OVERRIDES — Bold & Bright
+   ══════════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Outfit", "Space Grotesk", sans-serif !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+
+/* Page-level h1 — extra punch */
+.products-heading h1,
+.cart-heading h1,
+.checkout-heading h1,
+.orders-heading h1,
+.order-details-heading h1,
+.auth-heading h1,
+.profile-header h1,
+.admin-page-heading h1,
+.admin-dashboard-heading h1 {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(255, 122, 0, 0.3), 0 0 60px rgba(255, 122, 0, 0.1) !important;
+}
+
+/* Section tags / labels */
+.section-tag,
+.hero-tag,
+.hud-tag,
+.admin-sidebar-label,
+.order-label,
+.admin-stat-card p {
+  letter-spacing: 2px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   NAVBAR — Thicker & More Vibrant
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.navbar {
+  background: rgba(4, 6, 12, 0.95) !important;
+  border-bottom: 2px solid rgba(0, 238, 255, 0.35) !important;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(0, 238, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 0, 128, 0.15) !important;
+}
+
+.logo,
+.logo.neon-brand {
+  font-weight: 900 !important;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 20px rgba(255, 122, 0, 0.7) !important;
+}
+
+.nav-links a {
+  font-weight: 700 !important;
+  color: #c8d8ea !important;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255, 149, 0, 0.6) !important;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BUTTONS — Bold & Glowing
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Primary orange button */
+.login-btn,
+.logout-btn,
+.primary-btn,
+.add-cart-btn,
+.checkout-btn,
+.place-order-btn,
+.continue-shopping-btn,
+.view-order-btn,
+.auth-submit-btn,
+.profile-orders-btn,
+.admin-refresh-btn,
+.admin-add-btn {
+  background: linear-gradient(135deg, #ff8c00, #ff5500) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  border: none !important;
+  box-shadow:
+    0 0 18px rgba(255, 122, 0, 0.55),
+    0 4px 20px rgba(255, 85, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.25s ease !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+.login-btn:hover,
+.logout-btn:hover,
+.primary-btn:hover,
+.add-cart-btn:hover,
+.checkout-btn:hover,
+.place-order-btn:hover,
+.continue-shopping-btn:hover,
+.view-order-btn:hover,
+.auth-submit-btn:hover,
+.profile-orders-btn:hover,
+.admin-refresh-btn:hover,
+.admin-add-btn:hover {
+  background: linear-gradient(135deg, #ffa500, #ff6a00) !important;
+  box-shadow:
+    0 0 30px rgba(255, 149, 0, 0.75),
+    0 6px 28px rgba(255, 85, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Cyan secondary button */
+.secondary-btn,
+.btn-neon-cyan,
+.btn-add-cyber {
+  background: transparent !important;
+  color: var(--neon-cyan) !important;
+  border: 2px solid var(--neon-cyan) !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 0 15px rgba(0, 238, 255, 0.35),
+    inset 0 0 15px rgba(0, 238, 255, 0.07) !important;
+  transition: all 0.25s ease !important;
+}
+
+.secondary-btn:hover,
+.btn-neon-cyan:hover,
+.btn-add-cyber:hover {
+  background: rgba(0, 238, 255, 0.12) !important;
+  box-shadow:
+    0 0 28px rgba(0, 238, 255, 0.65),
+    inset 0 0 20px rgba(0, 238, 255, 0.12) !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+}
+
+/* Pink CTA (Order pickup, Start order) */
+.btn-neon-pink {
+  background: linear-gradient(135deg, #ff0080, #cc0066) !important;
+  box-shadow:
+    0 0 25px rgba(255, 0, 128, 0.65),
+    0 4px 20px rgba(204, 0, 102, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  font-weight: 800 !important;
+}
+
+.btn-neon-pink:hover {
+  background: linear-gradient(135deg, #ff2a93, #ff0080) !important;
+  box-shadow:
+    0 0 40px rgba(255, 0, 128, 0.85),
+    0 6px 30px rgba(255, 0, 128, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CARDS — Thick Borders & Glowing Accents
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.product-card,
+.order-card,
+.admin-stat-card,
+.admin-dashboard-card,
+.admin-products-table-card,
+.order-details-card,
+.cart-items-section,
+.cart-summary,
+.checkout-form-section,
+.checkout-summary,
+.profile-container,
+.empty-cart,
+.empty-orders,
+.admin-product-modal {
+  background: var(--bg-card) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.22) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 238, 255, 0.07),
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(255, 122, 0, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover,
+.order-card:hover {
+  border-color: rgba(255, 122, 0, 0.55) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 122, 0, 0.3),
+    0 12px 45px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(255, 122, 0, 0.2),
+    inset 0 1px 0 rgba(255, 122, 0, 0.1) !important;
+  transform: translateY(-5px) !important;
+}
+
+/* ── Product category label (orange tag) */
+.product-category {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.5) !important;
+}
+
+/* ── Product name */
+.product-details h3 {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── Price — bright orange */
+.product-price strong,
+.details-price strong,
+.details-total strong,
+.summary-total strong,
+.checkout-total strong,
+.order-summary-total strong,
+.order-item-total,
+.cart-item-details > strong,
+.checkout-product > strong {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 14px rgba(255, 149, 0, 0.6) !important;
+}
+
+/* ── Back links & nav links  */
+.back-link,
+.continue-link,
+.order-back-link,
+.order-error a,
+.auth-forgot a,
+.auth-switch a,
+.auth-back-home,
+.checkout-back-link {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease;
+}
+
+.back-link:hover,
+.continue-link:hover,
+.order-back-link:hover,
+.auth-forgot a:hover,
+.auth-switch a:hover,
+.auth-back-home:hover,
+.checkout-back-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 14px rgba(255, 149, 0, 0.75) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FORMS & INPUTS — Thick neon focus borders
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.auth-input,
+.product-search,
+.category-filter,
+.admin-search-box,
+.checkout-field input,
+.checkout-field textarea {
+  background: rgba(8, 15, 28, 0.9) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.3) !important;
+  color: #f0f4f8 !important;
+  transition: all 0.25s ease;
+}
+
+.auth-input:focus-within,
+.product-search:focus-within,
+.admin-search-box:focus-within,
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+  border-color: var(--neon-orange) !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 122, 0, 0.2),
+    0 0 20px rgba(255, 122, 0, 0.15) !important;
+  background: rgba(10, 18, 35, 0.95) !important;
+  outline: none !important;
+}
+
+.auth-input input,
+.admin-search-box input,
+.checkout-field input,
+.checkout-field textarea,
+.product-search input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.auth-input input::placeholder,
+.admin-search-box input::placeholder,
+.checkout-field input::placeholder,
+.checkout-field textarea::placeholder,
+.product-search input::placeholder {
+  color: rgba(176, 196, 222, 0.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TABLES (Admin) — Dark glass with neon rows
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-table {
+  background: transparent !important;
+}
+
+.admin-table th {
+  background: rgba(255, 122, 0, 0.1) !important;
+  color: var(--neon-orange-bright) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(255, 122, 0, 0.35) !important;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.4);
+}
+
+.admin-table td {
+  color: #c8d8ea !important;
+  border-bottom: 1px solid rgba(255, 122, 0, 0.1) !important;
+  font-weight: 500 !important;
+}
+
+.admin-table tbody tr:hover td {
+  background: rgba(255, 122, 0, 0.06) !important;
+  color: #ffffff !important;
+}
+
+.admin-table td:first-child {
+  color: var(--neon-cyan) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(0, 238, 255, 0.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ADMIN SIDEBAR — Bold active & hover
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-sidebar-container {
+  background: var(--bg-surface) !important;
+  border-right: 2px solid rgba(255, 122, 0, 0.25) !important;
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+.admin-brand-icon {
+  background: linear-gradient(135deg, #ff8c00, #ff5500) !important;
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.5) !important;
+}
+
+.admin-sidebar-brand h2 {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+.admin-sidebar-brand span {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.5) !important;
+}
+
+.admin-sidebar-link {
+  color: #90a4b8 !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.admin-sidebar-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 122, 0, 0.1) !important;
+  border-left-color: var(--neon-orange) !important;
+  padding-left: 17px !important;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.3) !important;
+}
+
+.admin-sidebar-link.active {
+  color: var(--neon-orange-bright) !important;
+  background: rgba(255, 122, 0, 0.14) !important;
+  border-left: 3px solid var(--neon-orange) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 12px rgba(255, 149, 0, 0.45) !important;
+  box-shadow: inset 0 0 20px rgba(255, 122, 0, 0.08) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ORDER STATUS BADGES — Thick vibrant pills
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.order-status {
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor !important;
+}
+
+.status-placed   { color: #ffd600 !important; background: rgba(255, 214, 0, 0.12) !important; }
+.status-confirmed{ color: #00bfff !important; background: rgba(0, 191, 255, 0.12) !important; }
+.status-preparing{ color: #c77dff !important; background: rgba(199, 125, 255, 0.12) !important; }
+.status-shipping { color: #00e5ff !important; background: rgba(0, 229, 255, 0.12) !important; }
+.status-delivered{ color: #39ff14 !important; background: rgba(57, 255, 20, 0.1) !important; }
+.status-cancelled{ color: #ff4444 !important; background: rgba(255, 68, 68, 0.12) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CATEGORY CARDS — Bold emoji cards
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.category-card {
+  background: var(--bg-card) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.18) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  border-color: var(--neon-orange) !important;
+  background: rgba(255, 122, 0, 0.1) !important;
+  box-shadow:
+    0 0 25px rgba(255, 122, 0, 0.35),
+    0 8px 30px rgba(0, 0, 0, 0.6) !important;
+  transform: translateY(-6px) scale(1.02) !important;
+}
+
+.category-card h3 {
+  color: #e0eaff !important;
+  font-weight: 700 !important;
+}
+
+.category-card:hover h3 {
+  color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255, 149, 0, 0.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   NOTIFICATION BARS — Vibrant orange banner
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.products-message,
+.delivery-note {
+  background: rgba(255, 122, 0, 0.12) !important;
+  border: 1.5px solid rgba(255, 149, 0, 0.5) !important;
+  color: var(--neon-orange-bright) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.15) !important;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   AUTH PAGES — Glass card with neon border
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.auth-page {
+  background: radial-gradient(ellipse at 30% 20%, rgba(255, 0, 128, 0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(0, 238, 255, 0.1) 0%, transparent 50%),
+              #04060c !important;
+}
+
+.auth-card,
+.register-card {
+  background: rgba(8, 15, 28, 0.9) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.3) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 238, 255, 0.07),
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(255, 122, 0, 0.1) !important;
+  backdrop-filter: blur(20px);
+}
+
+.auth-logo {
+  color: var(--neon-orange-bright) !important;
+  text-shadow: 0 0 20px rgba(255, 149, 0, 0.6) !important;
+  font-weight: 900 !important;
+}
+
+.auth-heading h1 {
+  text-shadow: 0 0 25px rgba(255, 122, 0, 0.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PROFILE PAGE
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.profile-avatar {
+  background: rgba(255, 122, 0, 0.15) !important;
+  color: var(--neon-orange-bright) !important;
+  border: 2px solid rgba(255, 122, 0, 0.5) !important;
+  box-shadow: 0 0 25px rgba(255, 122, 0, 0.3) !important;
+}
+
+.profile-role {
+  background: rgba(255, 122, 0, 0.12) !important;
+  color: var(--neon-orange-bright) !important;
+  border: 1px solid rgba(255, 149, 0, 0.4) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(255, 149, 0, 0.4) !important;
+}
+
+.profile-info-icon {
+  background: rgba(255, 122, 0, 0.12) !important;
+  color: var(--neon-orange-bright) !important;
+  border: 1px solid rgba(255, 149, 0, 0.3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HOME PAGE HERO — Stronger typography
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hero h1,
+.cyber-hero-title {
+  font-weight: 900 !important;
+  letter-spacing: -0.03em !important;
+  text-shadow:
+    0 0 40px rgba(255, 255, 255, 0.2),
+    0 0 80px rgba(255, 122, 0, 0.1) !important;
+}
+
+.cyber-hero-title .accent-pink {
+  text-shadow:
+    0 0 20px rgba(255, 0, 128, 0.8),
+    0 0 50px rgba(255, 0, 128, 0.4),
+    0 0 100px rgba(255, 0, 128, 0.2) !important;
+}
+
+.cyber-hero-title .accent-orange {
+  text-shadow:
+    0 0 20px rgba(255, 149, 0, 0.8),
+    0 0 50px rgba(255, 149, 0, 0.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FOOTER — Thick neon top border
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.footer {
+  background: #02040a !important;
+  border-top: 2px solid rgba(255, 122, 0, 0.3) !important;
+  box-shadow: 0 -4px 30px rgba(255, 122, 0, 0.1) !important;
+}
+
+.footer h2 {
+  color: #ffffff !important;
+  text-shadow: 0 0 25px rgba(255, 122, 0, 0.4) !important;
+}
+
+.footer p {
+  color: #7a90aa !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ADMIN STAT CARDS — Re-colored to match orange theme
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-stat-icon.green {
+  color: var(--neon-orange-bright) !important;
+  background: rgba(255, 122, 0, 0.14) !important;
+  box-shadow: 0 0 15px rgba(255, 122, 0, 0.2) !important;
+}
+
+.admin-stat-card h2 {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 20px rgba(255, 122, 0, 0.2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SCROLLBAR — Neon orange track
+   ══════════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04060c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff8c00, #ff5500);
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(255, 122, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffa500, #ff6a00);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SELECTION — Orange highlight when text is selected
+   ══════════════════════════════════════════════════════════════════════════ */
+
+::selection {
+  background: rgba(255, 122, 0, 0.35);
+  color: #ffffff;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LOADING SPINNER / TEXT
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-loading,
+.loading-text {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 15px rgba(255, 149, 0, 0.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CHECKOUT SECTION TITLE ICON
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.checkout-section-title {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 12px rgba(255, 149, 0, 0.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ICON ACCENTS — orange glow icons
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.order-details-card h2 svg,
+.order-card-info svg,
+.order-product-icon,
+.admin-dashboard-card h2 svg,
+.benefits-section svg,
+.ai-icon {
+  color: var(--neon-orange-bright) !important;
+  filter: drop-shadow(0 0 8px rgba(255, 149, 0, 0.5)) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CART QUANTITY BUTTONS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.cart-quantity button,
+.quantity-control button {
+  background: rgba(255, 122, 0, 0.14) !important;
+  color: var(--neon-orange-bright) !important;
+  border: 1px solid rgba(255, 122, 0, 0.3) !important;
+  font-weight: 800 !important;
+  transition: all 0.2s ease;
+}
+
+.cart-quantity button:hover,
+.quantity-control button:hover {
+  background: rgba(255, 122, 0, 0.3) !important;
+  box-shadow: 0 0 12px rgba(255, 149, 0, 0.4) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MOBILE MENU BUTTON (admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-mobile-menu {
+  background: var(--bg-card) !important;
+  color: var(--neon-orange-bright) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.4) !important;
+  box-shadow: 0 0 15px rgba(255, 122, 0, 0.2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RECIPE / AI SECTION HIGHLIGHTS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.neon-ai-showcase-section,
+.ai-section {
+  background: radial-gradient(ellipse at 30% 50%, rgba(255, 122, 0, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(0, 238, 255, 0.07) 0%, transparent 60%),
+              rgba(8, 15, 28, 0.95) !important;
+  border: 1.5px solid rgba(255, 122, 0, 0.25) !important;
+  box-shadow:
+    0 0 60px rgba(255, 122, 0, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CYBER MENU CARDS (home featured)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.cyber-menu-card {
+  border: 1.5px solid rgba(0, 238, 255, 0.2) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 122, 0, 0.08),
+    0 8px 30px rgba(0, 0, 0, 0.6) !important;
+  transition: all 0.3s ease;
+}
+
+.cyber-menu-card:hover {
+  border-color: rgba(0, 238, 255, 0.5) !important;
+  box-shadow:
+    0 0 25px rgba(0, 238, 255, 0.25),
+    0 12px 40px rgba(0, 0, 0, 0.7) !important;
+  transform: translateY(-4px) !important;
+}
+
+.cyber-menu-card .card-price {
+  color: var(--neon-orange-bright) !important;
+  font-weight: 900 !important;
+  font-size: 1.2em;
+  text-shadow: 0 0 14px rgba(255, 149, 0, 0.6) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SECTION HEADINGS — Underline accent bar
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.section-heading h2 {
+  position: relative;
+  display: inline-block;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+.section-heading h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff8c00, #ff007f);
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.6);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VIEW ALL LINKS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.view-all {
+  color: var(--neon-cyan) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 12px rgba(0, 238, 255, 0.4) !important;
+  transition: all 0.2s ease;
+}
+
+.view-all:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 20px rgba(0, 238, 255, 0.7) !important;
+}
+
+
+/* ==========================================================================
+   SPACE REDUCTION & COMPACT PADDING OPTIMIZATIONS
+   ========================================================================== */
+
+/* Reduce excess hero padding */
+.neon-hero,
+.hero {
+  padding: 40px 6% 35px !important;
+  min-height: auto !important;
+  gap: 35px !important;
+}
+
+/* Reduce vertical space between home sections */
+.neon-featured-section,
+.neon-categories-section,
+.categories-section {
+  padding: 35px 6% !important;
+  margin: 0 !important;
+}
+
+.neon-ai-showcase-section,
+.ai-section {
+  margin: 30px 6% 40px !important;
+  padding: 40px 35px !important;
+}
+
+/* Tighten page content padding across views */
+.products-page,
+.cart-page,
+.checkout-page,
+.my-orders-page,
+.order-details-page,
+.profile-page {
+  padding: 30px 6% 50px !important;
+}
+
+.products-heading,
+.cart-heading,
+.checkout-heading,
+.orders-heading {
+  margin-bottom: 25px !important;
+}
+
+.products-toolbar {
+  margin-bottom: 20px !important;
+}
+
+/* Compact Auth Pages */
+.auth-page {
+  min-height: 90vh !important;
+  padding: 25px 15px !important;
+}
+
+.auth-card {
+  padding: 32px 30px !important;
+}
+
+.auth-heading {
+  margin: 18px 0 22px !important;
+}
+
+.auth-input-group {
+  margin-bottom: 16px !important;
+}
+
+.auth-input {
+  height: 48px !important;
+}
+
+/* ==========================================================================
+   OTP VERIFICATION UI STYLES
+   ========================================================================== */
+
+.otp-highlight-input {
+  border-color: #ff7a00 !important;
+  background: rgba(255, 122, 0, 0.08) !important;
+  box-shadow: 0 0 15px rgba(255, 122, 0, 0.25) !important;
+}
+
+.otp-highlight-input input {
+  font-size: 24px !important;
+  font-weight: 900 !important;
+  letter-spacing: 8px !important;
+  text-align: center !important;
+  color: #ff9500 !important;
+  font-family: monospace !important;
+}
+
+.auth-success-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1.5px solid var(--neon-cyan);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.dev-otp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 122, 0, 0.15);
+  border: 1px dashed #ff9500;
+  color: #ffffff;
+  font-size: 12px;
+  margin-bottom: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.dev-otp-pill strong {
+  color: #ff9500;
+  letter-spacing: 3px;
+  font-size: 14px;
+  font-family: monospace;
+}
+
+.auth-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.otp-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.otp-resend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--neon-cyan);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: all 0.2s ease;
+}
+
+.otp-resend-btn:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.otp-back-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.otp-back-btn:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   GLOBAL HIGH-CONTRAST TEXT HIGHLIGHTING
+   ========================================================================== */
+
+/* Headings pop with maximum vibrancy */
+h1, h2, h3, h4, .logo-text-neon {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Body & description text - clear high readability */
+p, .card-dish-desc, .details-description, .cart-item-details p {
+  color: #d1e0f0 !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+}
+
+/* Form labels - crisp bright white */
+label {
+  color: #f1f5f9 !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Numbers & currency prices highlighted */
+.card-price-tag,
+.product-price strong,
+.details-price strong,
+.details-total strong,
+.summary-total strong,
+.checkout-total strong {
+  color: #ff9500 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 16px rgba(255, 149, 0, 0.75) !important;
+}
+
+/* Product Titles */
+.card-dish-title,
+.product-details h3 {
+  color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.2) !important;
+}
